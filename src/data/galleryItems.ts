@@ -6,10 +6,24 @@ export interface GalleryPhoto {
   objectPosition?: string;
 }
 
+export interface GalleryStory {
+  introParagraphs: string[];
+  schoolName: string;
+  schoolLocation: string;
+  itemsIntro: string;
+  items: { highlight: string; detail: string }[];
+  closingParagraphs: string[];
+  pullQuote: string;
+  thankYou: string;
+  authorName: string;
+  authorTitle: string;
+}
+
 export interface GalleryCategory {
   slug: string;
   title: string;
   photos: GalleryPhoto[];
+  story?: GalleryStory;
 }
 
 interface RawGalleryPhoto {
@@ -23,6 +37,7 @@ interface RawGalleryCategory {
   slug: string;
   title: string;
   photos: RawGalleryPhoto[];
+  story?: GalleryStory;
 }
 
 function buildCategoryPhotos(raw: RawGalleryPhoto[]): GalleryPhoto[] {
@@ -35,7 +50,7 @@ function buildCategoryPhotos(raw: RawGalleryPhoto[]): GalleryPhoto[] {
 /**
  * Categorized gallery collections for isaiahadegoke.com.
  * Add new categorized sets here — each category's photos are automatically
- * numbered 1 through N with web-optimized WebP assets and fast grid thumbnails.
+ * numbered 1 through N with web-optimized assets and consistent presentation.
  */
 const RAW_GALLERY_CATEGORIES: RawGalleryCategory[] = [
   {
@@ -91,6 +106,50 @@ const RAW_GALLERY_CATEGORIES: RawGalleryCategory[] = [
       { src: '/images/gallery/book-launch/launch-47.webp', thumbSrc: '/images/gallery/book-launch/thumbs/launch-47.webp', alt: 'The Assignment and Tools Book Launch photo 47', objectPosition: '50% 22%' },
     ],
   },
+  {
+    slug: 'giving-back-through-education',
+    title: 'Giving Back Through Education: The Impact of Our Book Launch Charity Initiative',
+    photos: [
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__9__0d8b3349.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__9__0d8b3349.jpeg', alt: 'Giving Back Through Education charity outreach photo 1', objectPosition: '50% 35%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__1__5eb3bd57.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__1__5eb3bd57.jpeg', alt: 'Giving Back Through Education charity outreach photo 2', objectPosition: '50% 35%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__7__e0b5786d.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__7__e0b5786d.jpeg', alt: 'Giving Back Through Education charity outreach photo 3', objectPosition: '50% 32%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__3__c461403c.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__3__c461403c.jpeg', alt: 'Giving Back Through Education charity outreach photo 4', objectPosition: '50% 28%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__6__413b6c2b.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__6__413b6c2b.jpeg', alt: 'Giving Back Through Education charity outreach photo 5', objectPosition: '50% 32%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__8__6b5842ec.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__8__6b5842ec.jpeg', alt: 'Giving Back Through Education charity outreach photo 6', objectPosition: '50% 35%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__2__10858624.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__2__10858624.jpeg', alt: 'Giving Back Through Education charity outreach photo 7', objectPosition: '50% 32%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__11__c74eb4c3.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__11__c74eb4c3.jpeg', alt: 'Giving Back Through Education charity outreach photo 8', objectPosition: '50% 35%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__13__b2c139e3.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__13__b2c139e3.jpeg', alt: 'Giving Back Through Education charity outreach photo 9', objectPosition: '50% 35%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__10__46b9406c.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__10__46b9406c.jpeg', alt: 'Giving Back Through Education charity outreach photo 10', objectPosition: '50% 35%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__5__0bb27ac7.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__5__0bb27ac7.jpeg', alt: 'Giving Back Through Education charity outreach photo 11', objectPosition: '48% 45%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__15__c0899a51.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.41__15__c0899a51.jpeg', alt: 'Giving Back Through Education charity outreach photo 12', objectPosition: '50% 35%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__1__7ff1f037.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__1__7ff1f037.jpeg', alt: 'Giving Back Through Education charity outreach photo 13', objectPosition: '50% 30%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__3__6a24e2c9.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__3__6a24e2c9.jpeg', alt: 'Giving Back Through Education charity outreach photo 14', objectPosition: '50% 30%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__2__70502a8e.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42__2__70502a8e.jpeg', alt: 'Giving Back Through Education charity outreach photo 15', objectPosition: '50% 28%' },
+      { src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42_1726d076.jpeg', thumbSrc: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_12.19.42_1726d076.jpeg', alt: 'Giving Back Through Education charity outreach photo 16', objectPosition: '50% 32%' },
+    ],
+    story: {
+      introParagraphs: [
+        'As part of the launch of my book, The Assignment and the Tools: Kingdom Laws for Purpose, Excellence and Business, we made a commitment that a portion of the proceeds would be dedicated to supporting a charitable cause and making a meaningful difference in the lives of others.',
+      ],
+      schoolName: 'Akonfudi M/A Basic “A” School',
+      schoolLocation: 'located in Assin Akonfudi, within the Assin North District of Ghana.',
+      itemsIntro: 'We are delighted to report that we successfully provided the school with:',
+      items: [
+        { highlight: '100 school uniforms', detail: '' },
+        { highlight: '100 school bags', detail: '' },
+        { highlight: 'Educational materials', detail: 'to support teaching and learning.' },
+      ],
+      closingParagraphs: [
+        'This initiative was driven by our belief that education is one of the most powerful tools for transforming lives and creating opportunities for future generations. Every child deserves access to the basic resources needed to learn, grow, and pursue their dreams with confidence.',
+        'What began as a commitment during a book launch has become a practical expression of our belief that purpose goes beyond personal success. True impact is measured not only by what we achieve but also by the lives we touch and the opportunities we help create.',
+        'We are deeply grateful to everyone who supported the book launch and contributed, directly or indirectly, to making this initiative possible. Your support has helped turn words into action and purpose into meaningful impact.',
+      ],
+      pullQuote: 'The assignment is bigger than us, and the tools we possess are meant to make a difference.',
+      thankYou: 'Thank you for being part of this journey.',
+      authorName: 'Isaiah Adegoke',
+      authorTitle: 'The Assignment and the Tools: Kingdom Laws for Purpose, Excellence and Business',
+    },
+  },
 ];
 
 export const DEFAULT_GALLERY_CATEGORY_SLUG = 'the-assignment-and-tools-book-launch';
@@ -99,6 +158,7 @@ export const GALLERY_CATEGORIES: GalleryCategory[] = RAW_GALLERY_CATEGORIES.map(
   slug: category.slug,
   title: category.title,
   photos: buildCategoryPhotos(category.photos),
+  story: category.story,
 }));
 
 export function getGalleryCategory(slug: string = DEFAULT_GALLERY_CATEGORY_SLUG): GalleryCategory {

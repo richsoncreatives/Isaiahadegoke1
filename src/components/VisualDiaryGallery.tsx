@@ -3,13 +3,20 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, Grid2x2, X } 
 import {
   DEFAULT_GALLERY_CATEGORY_SLUG,
   GALLERY_CATEGORIES,
+  GalleryCategory,
   GalleryPhoto,
-  getGalleryCategory,
+  GalleryStory,
 } from '../data/galleryItems';
 
 interface VisualDiaryGalleryProps {
   mode?: 'section' | 'page';
   initialCategorySlug?: string;
+}
+
+interface GalleryCollectionBlockProps {
+  category: GalleryCategory;
+  mode: 'section' | 'page';
+  isFirst: boolean;
 }
 
 interface GalleryCardImageProps {
@@ -86,13 +93,70 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
-export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
-  mode = 'section',
-  initialCategorySlug = DEFAULT_GALLERY_CATEGORY_SLUG,
+const GalleryStoryBlock: React.FC<{ story: GalleryStory }> = ({ story }) => {
+  const bookTitle = 'The Assignment and the Tools: Kingdom Laws for Purpose, Excellence and Business';
+
+  const renderWithBookEmphasis = (text: string) => {
+    const idx = text.indexOf(bookTitle);
+    if (idx === -1) return text;
+    return (
+      <>
+        {text.slice(0, idx)}
+        <em>{bookTitle}</em>
+        {text.slice(idx + bookTitle.length)}
+      </>
+    );
+  };
+
+  return (
+    <article className="vd-story">
+      <div className="vd-story-body">
+        {story.introParagraphs.map((paragraph, idx) => (
+          <p key={`intro-${idx}`}>{renderWithBookEmphasis(paragraph)}</p>
+        ))}
+
+        <p>
+          In fulfillment of this commitment, we undertook a research and outreach initiative to
+          identify a school where our contribution could make a tangible impact. Following our
+          assessment, we selected <strong>{story.schoolName}</strong>, {story.schoolLocation}
+        </p>
+
+        <p>{story.itemsIntro}</p>
+
+        <ul className="vd-story-list">
+          {story.items.map((item) => (
+            <li key={item.highlight}>
+              <strong>{item.highlight}</strong>
+              {item.detail ? ` ${item.detail}` : ''}
+            </li>
+          ))}
+        </ul>
+
+        {story.closingParagraphs.map((paragraph, idx) => (
+          <p key={`closing-${idx}`}>{paragraph}</p>
+        ))}
+
+        <p className="vd-story-pullquote">{story.pullQuote}</p>
+
+        <p>{story.thankYou}</p>
+
+        <footer className="vd-story-signature">
+          <p className="vd-story-author">— {story.authorName}</p>
+          <p className="vd-story-author-title">
+            Author, <em>{story.authorTitle}</em>
+          </p>
+        </footer>
+      </div>
+    </article>
+  );
+};
+
+const GalleryCollectionBlock: React.FC<GalleryCollectionBlockProps> = ({
+  category,
+  mode,
+  isFirst,
 }) => {
-  const [categorySlug, setCategorySlug] = useState(initialCategorySlug);
-  const activeCategory = useMemo(() => getGalleryCategory(categorySlug), [categorySlug]);
-  const items = activeCategory.photos;
+  const items = category.photos;
   const total = items.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -145,12 +209,6 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
     [wrapIndex]
   );
 
-  const handleCategoryChange = useCallback((slug: string) => {
-    setCategorySlug(slug);
-    setActiveIndex(0);
-    setLightboxIndex(null);
-  }, []);
-
   // Track viewport width cleanly for responsive layered transforms
   useEffect(() => {
     const onResize = () => setViewportWidth(window.innerWidth);
@@ -184,7 +242,7 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
     updateTabScrollState();
     window.addEventListener('resize', updateTabScrollState, { passive: true });
     return () => window.removeEventListener('resize', updateTabScrollState);
-  }, [updateTabScrollState, categorySlug]);
+  }, [updateTabScrollState, category.slug]);
 
   // Smoothly center the active numbered pill inside the horizontal strip (without scrolling page)
   useEffect(() => {
@@ -198,7 +256,7 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
       left: Math.max(0, targetLeft),
       behavior: 'smooth',
     });
-  }, [activeIndex, categorySlug]);
+  }, [activeIndex, category.slug]);
 
   // Keyboard navigation (ArrowLeft, ArrowRight, Escape)
   useEffect(() => {
@@ -242,16 +300,34 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
 
       if (isGridOpen) return;
 
-      const shouldHandleCarouselKeys =
-        mode === 'page' ||
-        (sectionRef.current &&
-          (sectionRef.current.contains(document.activeElement) ||
-            (() => {
-              const rect = sectionRef.current!.getBoundingClientRect();
-              return rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15;
-            })()));
+      const currentEl = sectionRef.current;
+      if (!currentEl) return;
 
-      if (!shouldHandleCarouselKeys) return;
+      const hasFocus = currentEl.contains(document.activeElement);
+      const isMostCentered = (() => {
+        const allSections = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-vd-gallery-block="true"]')
+        );
+        const vhCenter = window.innerHeight / 2;
+        let closestEl: HTMLElement | null = null;
+        let closestDist = Infinity;
+
+        for (const el of allSections) {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < window.innerHeight * 0.1 || rect.top > window.innerHeight * 0.9) {
+            continue;
+          }
+          const elCenter = rect.top + rect.height / 2;
+          const dist = Math.abs(elCenter - vhCenter);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestEl = el;
+          }
+        }
+        return closestEl === currentEl;
+      })();
+
+      if (!hasFocus && !isMostCentered) return;
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
@@ -264,7 +340,7 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goNext, goPrev, isGridOpen, lightboxIndex, mode, wrapIndex]);
+  }, [goNext, goPrev, isGridOpen, lightboxIndex, wrapIndex]);
 
   // Lock body scroll when modal or lightbox is open
   useEffect(() => {
@@ -452,39 +528,27 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
 
   const activePhoto = items[activeIndex];
   const lightboxPhoto = lightboxIndex !== null ? items[lightboxIndex] : null;
+  const sectionId = isFirst ? 'gallery' : `gallery-${category.slug}`;
 
   return (
     <section
       ref={sectionRef}
-      id="gallery"
-      aria-label={`${activeCategory.title} Gallery`}
-      className={`vd-section ${mode === 'page' ? 'vd-section-page' : 'vd-section-home'}`}
+      id={sectionId}
+      data-vd-gallery-block="true"
+      aria-label={`${category.title} Gallery`}
+      className={`vd-section ${
+        isFirst
+          ? mode === 'page'
+            ? 'vd-section-page'
+            : 'vd-section-home'
+          : 'vd-section-home vd-section-subsequent'
+      }`}
     >
       <div className="vd-container">
         {/* 1. Category Header */}
-        <div className="vd-header">
+        <div className={`vd-header ${category.title.length > 52 ? 'vd-header-wide' : ''}`}>
           <p className="vd-eyebrow">GALLERY</p>
-          <h2 className="vd-title">{activeCategory.title}</h2>
-
-          {GALLERY_CATEGORIES.length > 1 && (
-            <div className="vd-category-bar" role="tablist" aria-label="Gallery categories">
-              {GALLERY_CATEGORIES.map((cat) => {
-                const isSelected = cat.slug === activeCategory.slug;
-                return (
-                  <button
-                    key={cat.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => handleCategoryChange(cat.slug)}
-                    className={`vd-category-btn ${isSelected ? 'vd-category-btn-active' : ''}`}
-                  >
-                    {cat.title}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <h2 className="vd-title">{category.title}</h2>
         </div>
 
         {/* 2. Numbered Pill Tabs (Strictly Numbers) + View More Pill */}
@@ -561,7 +625,7 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
           onPointerCancel={(e) => finishDrag(e, true)}
           role="region"
           aria-roledescription="carousel"
-          aria-label={activeCategory.title}
+          aria-label={category.title}
         >
           {visibleSlots.map(({ offset, index, photo }) => {
             const isCenter = offset === 0;
@@ -569,7 +633,7 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
 
             return (
               <button
-                key={`${activeCategory.slug}-${photo.id}`}
+                key={`${category.slug}-${photo.id}`}
                 type="button"
                 style={getSlotStyle(offset)}
                 onClick={() => {
@@ -626,6 +690,9 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
             <ArrowRight size={18} strokeWidth={2} />
           </button>
         </div>
+
+        {/* 5. Accompanying Content Block (Placed Directly After Gallery Images Block) */}
+        {category.story && <GalleryStoryBlock story={category.story} />}
       </div>
 
       {/* All Photos Grid Modal ("View More ->") — Completely Uncaptioned Images */}
@@ -634,7 +701,7 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
           className="vd-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={activeCategory.title}
+          aria-label={category.title}
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsGridOpen(false);
           }}
@@ -646,7 +713,7 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
                   <Grid2x2 size={14} strokeWidth={2} />
                   <span>GALLERY · {total} PHOTOS</span>
                 </span>
-                <h3 className="vd-grid-modal-title">{activeCategory.title}</h3>
+                <h3 className="vd-grid-modal-title">{category.title}</h3>
               </div>
 
               <div className="vd-grid-modal-actions">
@@ -754,6 +821,33 @@ export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
         </div>
       )}
     </section>
+  );
+};
+
+export const VisualDiaryGallery: React.FC<VisualDiaryGalleryProps> = ({
+  mode = 'section',
+  initialCategorySlug = DEFAULT_GALLERY_CATEGORY_SLUG,
+}) => {
+  const orderedCategories = useMemo(() => {
+    const startIdx = GALLERY_CATEGORIES.findIndex((cat) => cat.slug === initialCategorySlug);
+    if (startIdx <= 0) return GALLERY_CATEGORIES;
+    return [
+      GALLERY_CATEGORIES[startIdx],
+      ...GALLERY_CATEGORIES.filter((_, idx) => idx !== startIdx),
+    ];
+  }, [initialCategorySlug]);
+
+  return (
+    <div className="vd-gallery-stack">
+      {orderedCategories.map((category, idx) => (
+        <GalleryCollectionBlock
+          key={category.slug}
+          category={category}
+          mode={mode}
+          isFirst={idx === 0}
+        />
+      ))}
+    </div>
   );
 };
 

@@ -1026,4 +1026,113 @@ body {
   }
 }
 
+/* Stacked Gallery Sections & Accompanying Editorial Story */
+.vd-gallery-stack {
+  width: 100%;
+}
+
+.vd-section-subsequent {
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.vd-header-wide {
+  max-width: 56rem;
+}
+
+.vd-story {
+  max-width: 48rem;
+  margin: 3.25rem auto 0;
+  padding: 2.5rem 2.75rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(197, 160, 89, 0.42);
+  border-radius: 20px;
+  box-shadow: 0 18px 44px -22px rgba(11, 25, 44, 0.14);
+}
+
+.vd-story-body {
+  color: rgba(11, 25, 44, 0.88);
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.vd-story-body p {
+  margin: 0 0 1.15rem;
+}
+
+.vd-story-body p:last-child {
+  margin-bottom: 0;
+}
+
+.vd-story-body strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.vd-story-list {
+  margin: 0.75rem 0 1.35rem;
+  padding: 1.15rem 1.5rem 1.15rem 2.5rem;
+  background-color: var(--parchment);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  list-style-type: disc;
+}
+
+.vd-story-list li {
+  margin-bottom: 0.45rem;
+  color: rgba(11, 25, 44, 0.9);
+}
+
+.vd-story-list li:last-child {
+  margin-bottom: 0;
+}
+
+.vd-story-pullquote {
+  margin: 1.5rem 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--burgundy);
+}
+
+.vd-story-signature {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(11, 25, 44, 0.1);
+}
+
+.vd-story-author {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.15rem !important;
+}
+
+.vd-story-author-title {
+  font-size: 0.9rem;
+  color: rgba(11, 25, 44, 0.68);
+  margin: 0 !important;
+}
+
+@media (max-width: 639px) {
+  .vd-story {
+    margin-top: 2.5rem;
+    padding: 1.65rem 1.35rem;
+    border-radius: 16px;
+  }
+
+  .vd-story-body {
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .vd-story-list {
+    padding: 0.95rem 1.15rem 0.95rem 2.05rem;
+  }
+}
+
 
